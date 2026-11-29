@@ -18,57 +18,49 @@ measured here yet, and the § 3 baseline remains unspent.
 
 ## The bundle
 
-Build one zip on the founder's machine, from the repository at the commit the run records:
+Build one zip on the founder's machine:
 
 ```
 bundle/
-  colab.sh                    # the one entry point the cell calls
-  whetstone.whl               # the project wheel (public code) for this commit
-  PROVENANCE.json             # repo commit, base revision, torch wheel, sidecar digest,
-                              # manifest count (66), run id, seed, waiver date (2026-11-30)
-  quantize.json               # the § 10.28 sidecar, byte-for-byte
-  tasks/local/                # the 66 private manifests, by donor and by id
-  tasks/local/near-miss/      # the 30-file probe root: 18 sample + 12 held-out (excluded, not drawn)
-  tasks/public/               # instances + pool.json for pallets__flask-4045
-  tasks/heldout/source-b.json # the committed held-out document
-  donors/contig.bundle        # git bundle of the private donor repository
-  donors/belay.bundle         # git bundle of the private donor repository
-  donors/flask.git.bundle     # public Flask mirror; not part of the private egress
+  colab.sh                      # the one entry point the cell calls
+  COLAB-STEPS.md                # the same steps a reader can follow in Colab
+  tasks/donor-a/, tasks/donor-b/  # the 66 private manifests; each repo_url already points at
+                                  # /content/whetstone-donors/<donor>
+  donors/contig.bundle          # `git bundle create … --all` of the private donor checkout
+  donors/belay.bundle           # the same for the second donor
+  weights/provenance.json       # the 8B-only weights provenance (15 recorded files)
+  weights/quantize.json         # the § 10.28 sidecar, byte-for-byte
 ```
 
-The two donor bundles are made with `git bundle create donors/<name>.bundle --all` from each
-private checkout. The Flask mirror is public and is bundled only so the session needs no
-network beyond the wheel index. `quantize.json` is exactly:
+The **public** repository — the code, `tasks/public/` and `tasks/heldout/source-b.json` — is
+cloned from GitHub at the recorded commit by `colab.sh`; it is not in the zip. The 16 GB base is
+fetched per session from Hugging Face at `b968826d9c46dd6066d109eabc6255188de91218`. The Flask
+mirror is public and is cloned from GitHub in the session, outside the private egress. Nothing
+private is committed; the zip lives on the founder's Drive only for the duration.
 
-```json
-{"bnb_4bit_quant_type": "nf4", "bnb_4bit_compute_dtype": "bfloat16", "bnb_4bit_use_double_quant": true}
-```
-
-`colab.sh` unpacks the donor bundles into `/content/donors`, writes the `WHETSTONE_REPO_MIRRORS`
-mapping, installs the bundled `whetstone.whl` and the pinned `torch 2.14.1` `cu126` wheel with
-the 4-bit loader dependencies, downloads the base
-at `b968826d9c46dd6066d109eabc6255188de91218` into local `/content/weights/Qwen3-8B`, copies
-`quantize.json` beside it, and runs the probe below with `--runs` on Drive. Nothing it writes
-locally is state: every local path is rebuilt on the next session. The local workspace is
-scratch, so `colab.sh` clears it before invoking the door; the Drive run directory is never
-cleared.
+`colab.sh` clones the repository at `b7898b1` (the § 10.32 commit), installs `torch 2.14.1`
+`cu126` and the 4-bit loader dependencies with `uv`, downloads the base into
+`/content/whetstone/weights/Qwen3-8B`, copies `provenance.json` and `quantize.json` beside it,
+clones both donors from the bundles into `/content/whetstone-donors`, copies the 66 manifests into
+`tasks/local/`, rebuilds the 30-link near-miss root (18 sample + 12 held-out, excluded at the
+door), clones the public Flask mirror, symlinks `runs` to Drive, and runs the probe. Every local
+path is rebuilt on the next session; the Drive run directory is never cleared.
 
 ## The cell (the exact entry point)
 
 ```python
 from google.colab import drive
 drive.mount('/content/drive')
-
-!mkdir -p /content/whetstone
-!cp "/content/drive/MyDrive/whetstone-bundle/torch-8b-pascal-4bit-005.zip" /content/
-!unzip -q /content/torch-8b-pascal-4bit-005.zip -d /content/whetstone
-!bash /content/whetstone/bundle/colab.sh
+!cp /content/drive/MyDrive/whetstone-colab-bundle.zip /content/
+!unzip -q /content/whetstone-colab-bundle.zip -d /content/
+!bash /content/bundle/colab.sh
 ```
 
 The run directory is
-`MyDrive/whetstone-runs/torch-8b-pascal-4bit-005/` — `--runs /content/drive/MyDrive/whetstone-runs`
-plus the run id. The ledger, the transcripts and the run's documents are the only things that
-live there. The workspace, the donor checkouts and the weights are local and disposable.
+`MyDrive/whetstone-runs/torch-8b-pascal-4bit-005/` — `--runs` is the Drive directory and the run
+id is the folder. The ledger, the transcripts and the run's documents are the only things that
+live there. The workspace, the donor checkouts and the weights are local and disposable. About
+30–40 draws fit in a 12-hour session; the same cell re-run resumes from Drive.
 
 The probe `colab.sh` runs:
 
@@ -131,8 +123,9 @@ After the ledger and the finding are archived outside Drive:
    `MyDrive/whetstone-runs/torch-8b-pascal-4bit-005/` and verify the ledger digest.
 2. **Delete** the Drive run directory and the bundle zip; delete the **manifests** and the
    **donor bundles** from Drive, and the fetched **weights** wherever they were staged.
-3. Delete the same from the Colab session: `/content/whetstone`, `/content/donors`,
-   `/content/weights`, `/content/whetstone-run-workspace`, and the downloaded zip.
+3. Delete the same from the Colab session: `/content/whetstone`,
+   `/content/whetstone-donors`, `/content/workspace-torch-8b-pascal-4bit-005`,
+   `/content/bundle`, and the downloaded zip.
 4. Empty the Drive trash so the deleted objects are not retained there.
 
 Nothing private stays on Drive. What remains is the archived **ledger** and the committed
