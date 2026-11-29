@@ -2438,3 +2438,99 @@ def test_the_diff_prefill_finding_records_the_contract_result() -> None:
             f"WHY THIS IS A FAILURE: the finding no longer states {phrase!r}. The contract change "
             "is only evidence while both shares and the ledger digest sit beside it"
         )
+
+
+def test_the_colab_host_amendment_pins_the_waiver() -> None:
+    """§ 10.33 moves the host to a free Colab T4 and records the egress waiver before the run.
+
+    The founder stopped `x202` at 169/304 draws and directed the same measurement onto a free
+    Google Colab T4, which puts the private corpus on the founder's own Google Drive — an
+    explicit, dated waiver of the no-egress default and of § 10.28's "founder's own host". The
+    waiver, the host, the unchanged sample and GO, the resume rule, and the no-count claim must
+    all be readable before the run; a waiver recorded afterwards is not a waiver.
+    """
+    text = _read(PREREGISTRATION)
+    assert "### 10.33" in text, f"{PREREGISTRATION} no longer carries a § 10.33 amendment."
+    section = text.split("### 10.33", 1)[1].split("\n### ", 1)[0]
+    flat = _flat(section)
+
+    for phrase in (
+        "Type 1 (§ 8.1): pins an input of the measurement",
+        "Google Colab",
+        "free tier",
+        "one T4",
+        "16 GB",
+        "sm_75",
+        "torch-8b-pascal-4bit-005",
+        "seed `20261130`",
+        "66 private manifests",
+        "git bundles",
+        "Google Drive",
+        "no data egress",
+        "waiver",
+        "2026-11-30",
+        "§ 10.28",
+        "founder's own host",
+        "deleted",
+        "§ 10.29",
+        "§ 10.30",
+        "§ 10.31",
+        "§ 10.32",
+        "R = 2",
+        "K = 16",
+        "304",
+        "--probe 18",
+        "12 held-out",
+        "~12 h",
+        "resume",
+        "non-comparable",
+        "No count has been measured",
+        "§ 3 baseline remains unspent",
+        "returns the lever to a human",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: § 10.33 no longer states {phrase!r}. The host move, the "
+            "explicit dated waiver and its deletion step, the unchanged sample and GO, and the "
+            "no-count claim are what a reader checks the run against"
+        )
+
+    row_32 = (
+        "2026-11-27 | A diff that does not apply triggers the pre-posed repair, named by its "
+        "finite apply-failure class; R = 2 is shared with the failure-class repair (§ 10.32) | "
+        "1 — pins the inputs of a measurement | Yes"
+    )
+    row_33 = (
+        "2026-11-30 | The host moves to a free Google Colab T4 (16 GB, sm_75) under the "
+        "founder's dated egress waiver; host, sample and GO are unchanged (§ 10.33) | 1 — pins "
+        "the inputs of a measurement | Yes"
+    )
+    whole = _flat(text)
+    assert row_33 in whole, f"{PREREGISTRATION}'s amendment log no longer records § 10.33."
+    assert whole.index(row_32) < whole.index(row_33), (
+        f"{PREREGISTRATION}'s § 10.33 log row is not after the § 10.32 row."
+    )
+
+
+def test_the_colab_sheet_names_the_deletion_step_and_the_drive_evidence() -> None:
+    """The free-T4 sheet is only honest if it names where the evidence lives and how it is removed.
+
+    The private corpus sits on the founder's Google Drive for the duration under § 10.33's
+    waiver. An operator sheet that omits the Drive path loses the ledger; one that omits the
+    deletion step turns a dated waiver into an open-ended egress.
+    """
+    text = _read("docs/planning/pascal-4bit/colab.md")
+    flat = _flat(text)
+
+    for phrase in (
+        "MyDrive/whetstone-runs/torch-8b-pascal-4bit-005/",
+        "delete",
+        "manifests",
+        "donor bundles",
+        "weights",
+        "ledger",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: the Colab sheet no longer states {phrase!r}. The Drive "
+            "evidence path and the deletion of every uploaded private input are what keep the "
+            "§ 10.33 waiver dated and bounded"
+        )
