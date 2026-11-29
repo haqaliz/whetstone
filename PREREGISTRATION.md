@@ -339,6 +339,7 @@ which is why this file sits at the repository root and not under `docs/planning/
 | 2026-11-24 | The x202 quantized base is spread by an explicit layer range over every visible GPU; § 10.29's `balanced` line is superseded (§ 10.30) | 1 — pins the inputs of a measurement | Yes |
 | 2026-11-25 | The x202 generation contract is prefilled with the open `diff` fence and the `NO_DIFF` sentinel; host, sample and GO are unchanged (§ 10.31) | 1 — pins the inputs of a measurement | Yes |
 | 2026-11-27 | A diff that does not apply triggers the pre-posed repair, named by its finite apply-failure class; R = 2 is shared with the failure-class repair (§ 10.32) | 1 — pins the inputs of a measurement | Yes |
+| 2026-11-30 | The host moves to a free Google Colab T4 (16 GB, sm_75) under the founder's dated egress waiver; host, sample and GO are unchanged (§ 10.33) | 1 — pins the inputs of a measurement | Yes |
 
 Everything above § 10 is as first committed. No amendment has introduced a success threshold, and
 none has narrowed, retracted, or reworded § 1, § 4, or any disclosure in § 6. § 7.3 is closed by the
@@ -1699,3 +1700,56 @@ vocabulary and the contract digest sit between them.
 **What is not claimed.** **No count has been measured** under this contract. The § 3 baseline
 remains unspent, nothing here claims the apply repair selects a strict-`PASS`, and a NO-GO
 returns the lever to a human, never to a loosened verifier.
+
+### 10.33 The host moves to a free Google Colab T4 under a recorded egress waiver — 2026-11-30
+
+**Type 1 (§ 8.1): pins an input of the measurement, committed before the probe it governs
+runs.** It introduces no success threshold, rewords nothing in § 1, § 4 or § 6, and **does not
+edit § 10.28–§ 10.32**: this document is append-only. **The only changed input is the host.**
+The generation contract, the repair, the base, the precision, the sample and the GO are the
+amendments above, unchanged.
+
+**The host move.** The founder stopped the x202 run at **169 of 304 draws**, with no ledger and no
+result, and directed that this measurement continue on the **Google Colab free tier: one T4
+(16 GB, `sm_75`)**. The measurement is a fresh run under the run id
+**`torch-8b-pascal-4bit-005`** and seed `20261130`; it does not resume x202, and the 169
+partial draws are not a count under any contract. The base and revision remain
+`Qwen/Qwen3-8B` at `b968826d9c46dd6066d109eabc6255188de91218`.
+
+**The egress, explicitly.** On this host the **66 private manifests** and the **two donor
+repositories** (as **git bundles**) are uploaded to the founder's own **Google Drive** for the
+duration of the measurement. This is an **explicit, dated waiver of `CLAUDE.md`'s "no data
+egress" default and of § 10.28's "founder's own host" clause, granted by the founder on
+2026-11-30.** No third party other than Google hosts this data: the Drive account is the
+founder's own, and the Colab runtime is the founder's own session. After the measurement the
+manifests, the donor bundles and the fetched weights are **deleted** from Drive and from the
+Colab session; only the run's ledger and documents are archived. The waiver covers this run id
+and this measurement, not the project's default.
+
+**What the single card does not need.** On one 16 GB `sm_75` card the 4-bit base needs neither
+the **three-GPU layer range** of § 10.30 nor the **chunked-SDPA shim** of § 10.29:
+memory-efficient SDPA exists on `sm_75`, and the whole model fits on one device, so the loader
+keeps its single-GPU path and `WHETSTONE_PASCAL_SDPA` stays unset. The **`quantize.json`
+sidecar** and the **4-bit NF4 / bf16 compute** precision are unchanged; a run whose provenance is
+not `nf4/bf16/double` is not this run.
+
+**The contract, sample and GO are unchanged.** The generation contract is § 10.31 (the open
+`diff` fence and the `NO_DIFF` sentinel); the repair is § 10.32 (apply-error repair, `R = 2`,
+shared with the failure-class repair). The sample is § 10.28's **18 private near-miss tasks plus
+the public task**, `K = 16`, **304 draws**, drawn with `--probe 18`; the **12 held-out** tasks are
+loaded and excluded, never drawn. **GO iff at least one of the 304 draws is strict-`PASS`.**
+
+**Sessions and resume.** A free Colab session lasts **~12 h** and the local workspace is rebuilt
+each session. The run directory is backed by Google Drive, so a stopped session **resumes** by
+re-running the same cell under the same run id: the Drive copy is the state, and the local
+workspace is disposable. This is a scheduling property of the host, not a change to the sample,
+the draws, the contract or the GO.
+
+**Comparability.** Every figure measured here is **non-comparable** to the stopped x202 series,
+to the MPS series and to any bf16 figure: a different device, a different host and an interrupted
+predecessor sit between them. **No count has been measured** on this host. The § 3 baseline
+remains unspent, nothing here claims a strict-`PASS`, and a NO-GO returns the lever to a human,
+never to a loosened verifier.
+
+**The operator sheet.** The free-T4 bundle, the exact cell, the resume rule and the deletion step
+are `docs/planning/pascal-4bit/colab.md`.
