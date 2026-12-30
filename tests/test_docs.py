@@ -2534,3 +2534,103 @@ def test_the_colab_sheet_names_the_deletion_step_and_the_drive_evidence() -> Non
             "evidence path and the deletion of every uploaded private input are what keep the "
             "§ 10.33 waiver dated and bounded"
         )
+
+
+def test_the_droplet_host_amendment_pins_the_waiver() -> None:
+    """§ 10.34 moves the host to a rented DigitalOcean GPU droplet and records the egress waiver.
+
+    The free Colab and Kaggle containers could not verify — `bwrap` needs unprivileged user
+    namespaces they deny — so the founder directed the same measurement onto a rented DO GPU
+    droplet, `RAG-test`, which puts the private corpus on rented infrastructure. The explicit,
+    dated waiver of the no-egress default and of § 10.28's "founder's own host", the host pin,
+    the unchanged sample and GO, the destroy step and the no-count claim must all be readable
+    before the run; a waiver recorded afterwards is not a waiver.
+    """
+    text = _read(PREREGISTRATION)
+    assert "### 10.34" in text, f"{PREREGISTRATION} no longer carries a § 10.34 amendment."
+    section = text.split("### 10.34", 1)[1].split("\n### ", 1)[0]
+    flat = _flat(section)
+
+    for phrase in (
+        "Type 1 (§ 8.1): pins an input of the measurement",
+        "DigitalOcean",
+        "RAG-test",
+        "RTX 6000 Ada",
+        "48 GB",
+        "sm_89",
+        "tor1",
+        "doctl",
+        "torch-8b-pascal-4bit-006",
+        "seed `20261230`",
+        "66 private manifests",
+        "git bundles",
+        "no data egress",
+        "waiver",
+        "2026-12-30",
+        "§ 10.28",
+        "founder's own host",
+        "destroyed",
+        "§ 10.29",
+        "§ 10.30",
+        "§ 10.31",
+        "§ 10.32",
+        "R = 2",
+        "K = 16",
+        "304",
+        "--probe 18",
+        "12 held-out",
+        "non-comparable",
+        "No count has been measured",
+        "§ 3 baseline remains unspent",
+        "returns the lever to a human",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: § 10.34 no longer states {phrase!r}. The host move, the "
+            "explicit dated waiver and its destroy step, the unchanged sample and GO, and the "
+            "no-count claim are what a reader checks the run against"
+        )
+
+    row_33 = (
+        "2026-11-30 | The host moves to a free Google Colab T4 (16 GB, sm_75) under the "
+        "founder's dated egress waiver; host, sample and GO are unchanged (§ 10.33) | 1 — pins "
+        "the inputs of a measurement | Yes"
+    )
+    row_34 = (
+        "2026-12-30 | The host moves to a rented DigitalOcean GPU droplet (RTX 6000 Ada 48 GB, "
+        "sm_89, `RAG-test`) under the founder's dated egress waiver; host, sample and GO are "
+        "unchanged (§ 10.34) | 1 — pins the inputs of a measurement | Yes"
+    )
+    whole = _flat(text)
+    assert row_34 in whole, f"{PREREGISTRATION}'s amendment log no longer records § 10.34."
+    assert whole.index(row_33) < whole.index(row_34), (
+        f"{PREREGISTRATION}'s § 10.34 log row is not after the § 10.33 row."
+    )
+
+
+def test_the_droplet_sheet_names_the_deletion_step_and_the_ledger_evidence() -> None:
+    """The droplet sheet is only honest if it names the host pin, the read-back and the deletion.
+
+    The private corpus sits on a rented DigitalOcean droplet for the duration under § 10.34's
+    waiver. An operator sheet that omits the ledger path or the `doctl` destroy step turns a
+    dated waiver into an open-ended egress.
+    """
+    text = _read("docs/planning/pascal-4bit/droplet.md")
+    flat = _flat(text)
+
+    for phrase in (
+        "torch-8b-pascal-4bit-006",
+        "gpu-6000adax1-48gb",
+        "doctl",
+        "destroy",
+        "manifests",
+        "donor bundles",
+        "weights",
+        "ledger",
+        "check-probe",
+        "bfloat16",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: the droplet sheet no longer states {phrase!r}. The host "
+            "pin, the read-back and the destruction of every private input are what keep the "
+            "§ 10.34 waiver dated and bounded"
+        )
