@@ -1,0 +1,1910 @@
+{
+  "backend": {
+    "device": "cuda",
+    "device_memory_bytes": 50865307648,
+    "library": "torch",
+    "name": "torch",
+    "precision": "bfloat16",
+    "version": "2.14.1+cu126"
+  },
+  "capacity": null,
+  "checkpoint": {
+    "absent": "this was a --probe 18 run: a declared sample of the private source, drawn to validate the chain. A probe that trained would produce a candidate from a self-chosen subset",
+    "digest": null
+  },
+  "claims": {
+    "backend": "fac6cbd481014212b60023a90bd7cd9068530c22d06f8baaac14f2a4d533e770",
+    "capacity": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "checkpoint": "c4a8d963e3b7a4179e82ccac14db2f82e39ed0c7fe6020c1e77740ae144825d8",
+    "dataset": "9f1feadf76e053fad025982b5a4cfd4e6454bf01168493d01ba72e176e9a6b1d",
+    "draws": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+    "draws_recorded": "aff85eb6fd9ba40ddd6cb2093f7370128d4063bee91abd1d1cda24130275da90",
+    "environment_pins": "5ffb1895860ba27b54a83c5a62f3c13bb17531fac87e349f07bc2bab32aaa931",
+    "generation_contract": "a03d72da2d6f690dc710f0363b2935463e86ed3c9e1fcb7005f1a3eb5c867e4a",
+    "model": "6f70d926121445018b6689006a5051e8c3224d541bd598712e3f50b2a9be4b75",
+    "recorded_on": "7bf6d2e4c96f1e2ce80259d834c6a94f855f14ac85a7a9ed4005c2abe71194c7",
+    "run_id": "9951a76db46d17bc95eab1d359a00404fafe0d93a68be86d548abfc4824d5de2",
+    "run_seed": "8a83355fbf15d5cc13ec1992fc0e47e1e38a6e0d3a0fb508321fef48e14dcf63",
+    "seeds": "dbf371eb4319ff29e13739ba39228eebd275d6f02f795b32492cc8a339fdb462",
+    "task_set": "6181c66f9707a3fe71ac6f68565241702fec38b31bcad97984c4432d8b1bde6a",
+    "tool_versions": "c0ac2f0d5c2d0e875c2c0a014f6f1519a9d34d3281e02df23871a1c88b78ac9d"
+  },
+  "dataset": {
+    "coverage": 300,
+    "denominator": 304,
+    "digest": "6cc3041fbf6f8d2ccb3835a0b133805ba7151eaee40951ffaefba561ce4c9109",
+    "examples": 1,
+    "unverified": 4,
+    "valid_split": "no valid split (strict-PASS set below floor)"
+  },
+  "digest": "4decbd72abefa4c05d0b42d017a5c9c12bc60ddea698c89de8e21e5973edfcc2",
+  "draws": 16,
+  "draws_recorded": [
+    {
+      "attempt": 1,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 2,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 2
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 3,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 4,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 5,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 1
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 6,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 7,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 8,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 9,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 10,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 11,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 12,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 1,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 13,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 1
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 14,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 15,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    },
+    {
+      "attempt": 16,
+      "counts": {
+        "private": {
+          "denominator": 18,
+          "solved": 0,
+          "unverified": 0
+        },
+        "public": {
+          "denominator": 1,
+          "solved": 0,
+          "unverified": 0
+        }
+      },
+      "harness": {
+        "private": "PASS",
+        "public": "PASS"
+      }
+    }
+  ],
+  "environment_pins": "per task, from its own manifest: exact `==` pins and a nominated interpreter, resolved once per distinct pin set (whetstone.bakeoff.scoring.Interpreters) and shared by the control arm and the rollout so both are graded under the same environment",
+  "generation_contract": {
+    "dev_subset": [],
+    "diagnosis_vocabulary_version": "4b5022c093b6cd7708dfff99840964c7617066f1f8e8669003a9c0d954ee91fd",
+    "extractor_version": "extract_patch@b8ff0127a585",
+    "max_tokens": 1024,
+    "prompt_sha256": "e81d562a4a87a4ba00356e3c09b424ae075d6879ee25ea1d277c6455dd0702b6",
+    "repair_budget": 2,
+    "repair_template_sha256": "880cc7aee77062bd852c00b440bab725c51c017f3edea76b17490adc8946d6fb",
+    "retrieval": "oracle",
+    "retry_budget": 2,
+    "retry_template_sha256": "0ce3496235180696d715740fc517c05ed9c30f5ceb7a6c625e854a106bac7a2b",
+    "sampler": "multinomial: temperature 0.8, top-p 0.95 (transformers.GenerationConfig do_sample=True), with torch.manual_seed(attempt_seed(run_seed, task_id, attempt)) applied immediately before each draw"
+  },
+  "model": {
+    "repo_id": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "revision": "aedcc2d42b622764e023cf882b6652e646b95671"
+  },
+  "recorded_on": "2026-12-31",
+  "run_id": "torch-coder-14b-4bit-001",
+  "run_seed": 20261231,
+  "schema": "whetstone-run/3",
+  "seeds": [
+    {
+      "attempt": 1,
+      "seed": 2022507361233487192,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 1,
+      "seed": 6833840568791289812,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 1,
+      "seed": 11256338832499493307,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 1,
+      "seed": 14381709509473009416,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 1,
+      "seed": 18053252296967477580,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 1,
+      "seed": 5272488646763536869,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 1,
+      "seed": 9944194396385498398,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 1,
+      "seed": 578190220550876003,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 1,
+      "seed": 12806546060455898319,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 1,
+      "seed": 8441538174956364932,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 1,
+      "seed": 14704096113795193034,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 1,
+      "seed": 11340148875387874833,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 1,
+      "seed": 14993744031233587871,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 1,
+      "seed": 12937455494445944664,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 1,
+      "seed": 11294859184725096017,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 1,
+      "seed": 3466302439263757018,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 1,
+      "seed": 7077402008556540968,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 1,
+      "seed": 10222313955501848154,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 1,
+      "seed": 4529570195559925709,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 2,
+      "seed": 4393183321618069351,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 2,
+      "seed": 13789428649027144542,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 2,
+      "seed": 16761593791626562917,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 2,
+      "seed": 4905934258049274074,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 2,
+      "seed": 6667993366263921278,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 2,
+      "seed": 12203019481590470082,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 2,
+      "seed": 11697272345229018729,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 2,
+      "seed": 15287032392857718018,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 2,
+      "seed": 16129205160426006107,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 2,
+      "seed": 10888199396041857661,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 2,
+      "seed": 3363894613063032106,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 2,
+      "seed": 12983315199954014965,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 2,
+      "seed": 12042568908479652378,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 2,
+      "seed": 16374827786819707335,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 2,
+      "seed": 4670230456258113101,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 2,
+      "seed": 346216604298858134,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 2,
+      "seed": 16183509526739637815,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 2,
+      "seed": 5545518184549411316,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 2,
+      "seed": 16674647819127552467,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 3,
+      "seed": 14957960828961361754,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 3,
+      "seed": 3728038266633444919,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 3,
+      "seed": 8626407018367192990,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 3,
+      "seed": 8757209444165124037,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 3,
+      "seed": 695602862464712437,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 3,
+      "seed": 12121458813699858440,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 3,
+      "seed": 1259361243566931209,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 3,
+      "seed": 13585505201308054263,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 3,
+      "seed": 10780615138757211423,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 3,
+      "seed": 11976769944259563180,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 3,
+      "seed": 15009901668307729817,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 3,
+      "seed": 10626516647113917828,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 3,
+      "seed": 14296104836722091658,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 3,
+      "seed": 7564909418854758735,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 3,
+      "seed": 17369832854981582382,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 3,
+      "seed": 6681234879589543476,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 3,
+      "seed": 3436347077768471155,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 3,
+      "seed": 762672024851700329,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 3,
+      "seed": 7779889839104373180,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 4,
+      "seed": 15080306108625368610,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 4,
+      "seed": 12691220642578242672,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 4,
+      "seed": 2048259263792252278,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 4,
+      "seed": 3139342791456179485,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 4,
+      "seed": 2180154766747183382,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 4,
+      "seed": 16681711583355180743,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 4,
+      "seed": 12059621611245129522,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 4,
+      "seed": 16782961997010359851,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 4,
+      "seed": 15020261913466761578,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 4,
+      "seed": 5138431462379150855,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 4,
+      "seed": 3763586373562473793,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 4,
+      "seed": 7964634054519331840,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 4,
+      "seed": 12049184953868630317,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 4,
+      "seed": 9825600859731784141,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 4,
+      "seed": 7769787065893261868,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 4,
+      "seed": 4452998712076825520,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 4,
+      "seed": 15217535397431699717,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 4,
+      "seed": 1344422766895571931,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 4,
+      "seed": 5985130324599197200,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 5,
+      "seed": 17066621339223309767,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 5,
+      "seed": 17097098137118553932,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 5,
+      "seed": 17928197314722685822,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 5,
+      "seed": 1178476157571855865,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 5,
+      "seed": 13042789430249513938,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 5,
+      "seed": 6956923819910222063,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 5,
+      "seed": 13621080384001539309,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 5,
+      "seed": 6850171853739418214,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 5,
+      "seed": 10183227802555116589,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 5,
+      "seed": 17629895161931901825,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 5,
+      "seed": 1196838558202167404,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 5,
+      "seed": 1596440100321050666,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 5,
+      "seed": 3286162349150520881,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 5,
+      "seed": 13720721485000021291,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 5,
+      "seed": 15050869584183305401,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 5,
+      "seed": 13886054063191929379,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 5,
+      "seed": 8117043012728024051,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 5,
+      "seed": 17035818178229650200,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 5,
+      "seed": 14247853826984388684,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 6,
+      "seed": 1304639240202403418,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 6,
+      "seed": 527727331439009005,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 6,
+      "seed": 849934425581251892,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 6,
+      "seed": 17521056477885189730,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 6,
+      "seed": 13141452280023420179,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 6,
+      "seed": 4253174700686832114,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 6,
+      "seed": 4745747472502521310,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 6,
+      "seed": 16304391799362709481,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 6,
+      "seed": 8442877522888670073,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 6,
+      "seed": 10351249313807598998,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 6,
+      "seed": 4299620725600009764,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 6,
+      "seed": 4454470117439886851,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 6,
+      "seed": 640170309972966227,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 6,
+      "seed": 13486064062059707811,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 6,
+      "seed": 7394593622631084931,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 6,
+      "seed": 3573716290456331326,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 6,
+      "seed": 8139834732972523333,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 6,
+      "seed": 1829212678578911473,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 6,
+      "seed": 8859631002107938721,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 7,
+      "seed": 16595390110331659947,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 7,
+      "seed": 7584962179673874456,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 7,
+      "seed": 3848363573844271513,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 7,
+      "seed": 10484083785779685141,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 7,
+      "seed": 10181658796015294642,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 7,
+      "seed": 9944828635417349780,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 7,
+      "seed": 4672430959536773453,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 7,
+      "seed": 417134468920394475,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 7,
+      "seed": 8867467272524062458,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 7,
+      "seed": 4924729090629252873,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 7,
+      "seed": 638204506457414629,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 7,
+      "seed": 12168284295662583894,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 7,
+      "seed": 12508217935923599256,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 7,
+      "seed": 13162511933733769950,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 7,
+      "seed": 18020344077997880094,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 7,
+      "seed": 333964313533203440,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 7,
+      "seed": 10328698564068692124,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 7,
+      "seed": 10828106705341881097,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 7,
+      "seed": 12794959517012483942,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 8,
+      "seed": 13599843585524629025,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 8,
+      "seed": 4720587364918187867,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 8,
+      "seed": 11373092932467754766,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 8,
+      "seed": 7312392427157291798,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 8,
+      "seed": 12680608603649763068,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 8,
+      "seed": 13534693562995418698,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 8,
+      "seed": 4370019076939995416,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 8,
+      "seed": 15727716601836128140,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 8,
+      "seed": 4402924036705015009,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 8,
+      "seed": 8133733430752653450,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 8,
+      "seed": 14395082994649063148,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 8,
+      "seed": 8126002235866280270,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 8,
+      "seed": 6116317777728157234,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 8,
+      "seed": 12136298208231389035,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 8,
+      "seed": 6775837182736641021,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 8,
+      "seed": 16110222489238196813,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 8,
+      "seed": 9696360478377079559,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 8,
+      "seed": 11334418423664897360,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 8,
+      "seed": 5634634452731994854,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 9,
+      "seed": 17301733072870275824,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 9,
+      "seed": 3183397910728874676,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 9,
+      "seed": 6545665080833670573,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 9,
+      "seed": 8370533285541807040,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 9,
+      "seed": 5431149423726391901,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 9,
+      "seed": 11355627457190534009,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 9,
+      "seed": 253578027646902037,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 9,
+      "seed": 16554365595818398356,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 9,
+      "seed": 5387736293299903814,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 9,
+      "seed": 13701773942951410801,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 9,
+      "seed": 1143213731571523050,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 9,
+      "seed": 16658055295473306901,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 9,
+      "seed": 1955853363577130311,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 9,
+      "seed": 3952860048673305403,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 9,
+      "seed": 7995813142287135301,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 9,
+      "seed": 14734287273662977658,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 9,
+      "seed": 14102045961048585763,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 9,
+      "seed": 13434479019838574230,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 9,
+      "seed": 709322689976565495,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 10,
+      "seed": 749255138311127903,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 10,
+      "seed": 8222132618454974372,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 10,
+      "seed": 7675254728600725947,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 10,
+      "seed": 5683222305678349616,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 10,
+      "seed": 3131524490022879000,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 10,
+      "seed": 4608275178709505449,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 10,
+      "seed": 12888235003108058240,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 10,
+      "seed": 3556847137673078616,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 10,
+      "seed": 3732670221139101441,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 10,
+      "seed": 2132995058344212581,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 10,
+      "seed": 8485859523198484306,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 10,
+      "seed": 15641744552816708875,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 10,
+      "seed": 17850064012372230309,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 10,
+      "seed": 17347888549510078272,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 10,
+      "seed": 4118114304952958222,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 10,
+      "seed": 14039744035018408610,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 10,
+      "seed": 13367521031944822099,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 10,
+      "seed": 117211533444346279,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 10,
+      "seed": 13092959957353431301,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 11,
+      "seed": 7484597437626587481,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 11,
+      "seed": 4556995507597528699,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 11,
+      "seed": 15517628354801959754,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 11,
+      "seed": 11578005055127607431,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 11,
+      "seed": 12798303839901661251,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 11,
+      "seed": 8420184775236868122,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 11,
+      "seed": 10803700663098344036,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 11,
+      "seed": 15955693931466387142,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 11,
+      "seed": 18390468691316377380,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 11,
+      "seed": 2622658464873244888,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 11,
+      "seed": 11379387568763727663,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 11,
+      "seed": 3552884642496076777,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 11,
+      "seed": 670075261490637837,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 11,
+      "seed": 13724034264754003681,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 11,
+      "seed": 794585551369896295,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 11,
+      "seed": 18194296621363160657,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 11,
+      "seed": 13946265068920085492,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 11,
+      "seed": 359261642643391471,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 11,
+      "seed": 3517355887151964548,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 12,
+      "seed": 14926517168060837425,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 12,
+      "seed": 10749060014312590261,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 12,
+      "seed": 7840543216193246819,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 12,
+      "seed": 12722259273612927536,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 12,
+      "seed": 7078578318513352028,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 12,
+      "seed": 9453160431739325741,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 12,
+      "seed": 14621861974174910283,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 12,
+      "seed": 15260376976749422722,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 12,
+      "seed": 12907389655142818998,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 12,
+      "seed": 1098839904622468445,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 12,
+      "seed": 2541271162506616997,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 12,
+      "seed": 7189209315520832821,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 12,
+      "seed": 2424536933772978689,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 12,
+      "seed": 933151759404144520,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 12,
+      "seed": 5125430088230873590,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 12,
+      "seed": 10525826485292819797,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 12,
+      "seed": 3096794320196615804,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 12,
+      "seed": 4089484011149668864,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 12,
+      "seed": 4185011014290359819,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 13,
+      "seed": 10868453976796765538,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 13,
+      "seed": 4119071657739179060,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 13,
+      "seed": 6606293225586694795,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 13,
+      "seed": 8622266870180907940,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 13,
+      "seed": 11971030915745680766,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 13,
+      "seed": 496269459488086716,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 13,
+      "seed": 6616271993590781141,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 13,
+      "seed": 17310374440520838876,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 13,
+      "seed": 9644904943580652838,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 13,
+      "seed": 10972207030159620,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 13,
+      "seed": 15231928675905621527,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 13,
+      "seed": 1949897536831092484,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 13,
+      "seed": 2490384168534558232,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 13,
+      "seed": 1514888152667546777,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 13,
+      "seed": 7875983495481913503,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 13,
+      "seed": 4114444429939178006,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 13,
+      "seed": 904468658393680901,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 13,
+      "seed": 8518114900894556634,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 13,
+      "seed": 18028020368943393304,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 14,
+      "seed": 18398088773955645246,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 14,
+      "seed": 11659223295190994650,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 14,
+      "seed": 4122988003504184202,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 14,
+      "seed": 2820749650712257133,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 14,
+      "seed": 16522545735688434495,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 14,
+      "seed": 11325033336084544299,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 14,
+      "seed": 14292888785924524430,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 14,
+      "seed": 8606722034117505122,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 14,
+      "seed": 4270808965131468636,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 14,
+      "seed": 9630878306524453692,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 14,
+      "seed": 3731826331362436199,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 14,
+      "seed": 2952650404093912015,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 14,
+      "seed": 8671072284578500485,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 14,
+      "seed": 16985481521323120194,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 14,
+      "seed": 6588615641108864922,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 14,
+      "seed": 14801612706172596373,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 14,
+      "seed": 6807552902104170042,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 14,
+      "seed": 15197016812289919622,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 14,
+      "seed": 2460025577868663602,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 15,
+      "seed": 13539610460027038517,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 15,
+      "seed": 5962437085227035495,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 15,
+      "seed": 5407692671910475667,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 15,
+      "seed": 6473492129709968766,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 15,
+      "seed": 17078738190354687935,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 15,
+      "seed": 1393360889840979964,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 15,
+      "seed": 14995916360985164386,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 15,
+      "seed": 5320866610143255876,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 15,
+      "seed": 17513938796373912275,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 15,
+      "seed": 15580316516686649226,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 15,
+      "seed": 8831432137701984740,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 15,
+      "seed": 15808815766039790069,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 15,
+      "seed": 16976253324607641822,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 15,
+      "seed": 16479345896399205923,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 15,
+      "seed": 9171346691411490916,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 15,
+      "seed": 7804330063254282538,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 15,
+      "seed": 9151829280921113649,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 15,
+      "seed": 6636698563164526468,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 15,
+      "seed": 1362295473470001939,
+      "task_id": "pallets__flask-4045"
+    },
+    {
+      "attempt": 16,
+      "seed": 17589973424652312607,
+      "task_id": "donor-a-12a1d8e4d766"
+    },
+    {
+      "attempt": 16,
+      "seed": 283903250064149362,
+      "task_id": "donor-a-2f4e497580ff"
+    },
+    {
+      "attempt": 16,
+      "seed": 3935382326443285547,
+      "task_id": "donor-a-3326ca8a116d"
+    },
+    {
+      "attempt": 16,
+      "seed": 11969057301313868152,
+      "task_id": "donor-a-34daf85182d5"
+    },
+    {
+      "attempt": 16,
+      "seed": 14578260325779004580,
+      "task_id": "donor-a-37a91266029a"
+    },
+    {
+      "attempt": 16,
+      "seed": 3142664184597169769,
+      "task_id": "donor-a-4731e32044c5"
+    },
+    {
+      "attempt": 16,
+      "seed": 14529445799386110027,
+      "task_id": "donor-a-5e25b106874c"
+    },
+    {
+      "attempt": 16,
+      "seed": 9189571810654010748,
+      "task_id": "donor-a-6d35bb3a4d17"
+    },
+    {
+      "attempt": 16,
+      "seed": 4251842670018044505,
+      "task_id": "donor-a-955d9a079c16"
+    },
+    {
+      "attempt": 16,
+      "seed": 1402794575674901031,
+      "task_id": "donor-a-99c0e0464c21"
+    },
+    {
+      "attempt": 16,
+      "seed": 16543347380949379378,
+      "task_id": "donor-a-a93fe36d6e85"
+    },
+    {
+      "attempt": 16,
+      "seed": 13723296097847601236,
+      "task_id": "donor-a-c32d7c672465"
+    },
+    {
+      "attempt": 16,
+      "seed": 17494354820851534310,
+      "task_id": "donor-a-d601ff2d0ec0"
+    },
+    {
+      "attempt": 16,
+      "seed": 17413462739921371665,
+      "task_id": "donor-a-df207b27e82c"
+    },
+    {
+      "attempt": 16,
+      "seed": 17168606327072620337,
+      "task_id": "donor-a-f100a90e47f2"
+    },
+    {
+      "attempt": 16,
+      "seed": 11337696463099355781,
+      "task_id": "donor-b-0fe4582aeac1"
+    },
+    {
+      "attempt": 16,
+      "seed": 3339847461132549488,
+      "task_id": "donor-b-c3e132b7469b"
+    },
+    {
+      "attempt": 16,
+      "seed": 7215264106492589774,
+      "task_id": "donor-b-ce6425d3101a"
+    },
+    {
+      "attempt": 16,
+      "seed": 18216659355464985637,
+      "task_id": "pallets__flask-4045"
+    }
+  ],
+  "task_set": {
+    "dev_subset": [],
+    "heldout": {
+      "document_digest": "6b5fbd49e5d20fada7c53c53d5076cf846210ea6a4522046e1ba025142e9980d",
+      "membership_count": 12
+    },
+    "private": 18,
+    "probe": 18,
+    "public": 1,
+    "roots": 1,
+    "stratum": null
+  },
+  "tool_versions": {
+    "platform": "Linux 6.8.0-149-generic x86_64",
+    "python": "3.12.3",
+    "torch": "2.14.1+cu126",
+    "whetstonehq": "0.34.1"
+  }
+}
