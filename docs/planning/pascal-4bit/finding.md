@@ -126,3 +126,55 @@ addressing, whole-function, and an imposed diff prefill.
 `45f46f7781a5f5e3a39b09669bc90c41ceeba95bbbcaf94ace5e9b334633e715`, sealed; the 16 attempt
 journals/transcripts (304 rollouts) are archived locally. `check-probe`: `PROCEED`; every control
 `INTACT`.
+
+---
+
+## The § 10.32 apply-repair probe — 2026-12-31
+
+**Run:** `torch-8b-pascal-4bit-006` · `recorded-on` 2026-12-30 · seed `20261230` · base
+`Qwen/Qwen3-8B` @ `b968826d9c46dd6066d109eabc6255188de91218` · **4-bit NF4 with bf16 compute**
+through the `quantize.json` sidecar · `torch 2.14.1+cu126` · one **NVIDIA RTX 6000 Ada (48 GB,
+`sm_89`)**, DigitalOcean GPU Droplet `RAG-test`, region `tor1` (§ 10.34) · the § 10.31
+generation contract and the § 10.32 apply-error repair (`R = 2`) · the 304-draw sample of
+§ 10.28: **18 private near-miss tasks + the public task**, `K = 16`, `--probe 18`, the 12
+held-out excluded.
+
+**Result: 304/304 draws, 0 strict `PASS`, 4 `UNVERIFIED`; `check-probe` `PROCEED` (exit 0);
+every control `INTACT` (304/304).**
+
+| outcome | `-002` no prefill | `-003` prefill (§ 10.31) | **`-006` prefill + apply-repair (§ 10.31–§ 10.32)** |
+|---|---:|---:|---:|
+| `NO_DIFF` | 213 (70.1%) | 30 (9.9%) | **60 (19.7%)** |
+| `NOT_APPLIED` | 86 (28.3%) | 263 (86.5%) | **195 (64.1%)** |
+| `NOT_SOLVED` | 5 (1.6%) | 10 (3.3%) | **45 (14.8%)** |
+| `UNVERIFIED` | 0 | 1 (0.3%) | **4 (1.3%)** |
+| **`SOLVED`** | **0** | **0** | **0** |
+
+- **The ledger's denominator is 304**, coverage 300, unverified 4, `solved: 0`; no draw was
+  skipped.
+- **529 repair draws** (transcript rows with `decision="repair"`) were issued over the 304
+  first attempts, alongside 277 completion retries. The apply repair took `NOT_APPLIED` from
+  86.5% to 64.1% and lifted `NOT_SOLVED` from 3.3% to 14.8% (10 → 45): some refused diffs
+  became applied-and-failed patches. **None passed the strict verifier.** `NO_DIFF` sits
+  between the two — 60 of 304 (19.7%), not the 9.9% of `-003`.
+- **§ 10.28's GO rule — at least one strict `PASS` in 304 draws — is not met. This is a NO-GO.**
+
+**What it says.** On this base, the apply repair does not convert a near-miss into a strict
+`PASS`: the failure moves from git refusing a diff to the tests failing, and still ends in
+zero. The repair lever is measured; the next lever is a code-specialised base or a different
+approach, never a looser verifier (§ 10.32).
+
+**Cost and time.** 304 draws in **14 h 54 min** wall clock on the droplet (first transcript
+23:26 UTC Dec 30 → ledger 14:20 UTC Dec 31), at $1.57/hr ≈ **$23**. Generation median **48.2 s**,
+p90 **50.2 s**, **4.5 h** total; the rest is verification and provisioning.
+
+**Comparability.** Every figure under this contract is **non-comparable** to `-003`, `-002`
+and the MPS series: the repair vocabulary and the host sit between them.
+
+**Evidence.** Ledger `docs/planning/pascal-4bit/evidence/ledger-10.32.json` (SHA-256
+`234e32bc0df01f89cfea5dcb9c0823d0e61757fc5208064adf2b32bc2ec6ecd6`), content digest
+`3d772cf8bf8f68088d72ba5f39885b51ae8f11b173be8628428cc190966fb796`, sealed. `check-probe`:
+`PROCEED`; `probe 18`, `runtime torch`, `device cuda`, `precision bfloat16`. The 16 attempt
+journals and transcripts (304 rollouts) are archived locally under
+`runs/torch-8b-pascal-4bit-006/`. The droplet `RAG-test` is destroyed after the measurement
+(§ 10.34).

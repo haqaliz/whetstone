@@ -1083,3 +1083,7 @@ negative delta is publishable — `CLAUDE.md` #5 requires the honest number eith
 ### Correction — 2026-11-27: the fourth representation form is also NO-GO
 
 `torch-8b-pascal-4bit-003` measured § 10.31's imposed diff prefill on the 304-draw near-miss sample: `NO_DIFF` fell from 213/304 (70.1%) to 30/304 (9.9%), `NOT_APPLIED` rose from 86 to 263 (86.5%), and strict `PASS` stayed at **zero** (10 `NOT_SOLVED`, 1 `UNVERIFIED`; every control `INTACT`, `check-probe` `PROCEED`). The representation axis is now spent in **four** forms — quoting, addressing, whole-function and an imposed diff prefill. The failure is patch application by this base, so **§ 14's next branch is a base/approach change**, and `k`, the dtype and the verifier are not levers. Ledger: `docs/planning/pascal-4bit/evidence/ledger-10.31.json`.
+
+### Correction — 2026-12-31: the apply-repair probe is also NO-GO
+
+`torch-8b-pascal-4bit-006` measured § 10.32's apply-error repair on the 304-draw near-miss sample (one RTX 6000 Ada 48 GB droplet, § 10.34): `NOT_APPLIED` fell from 263/304 (86.5%) to 195/304 (64.1%), `NOT_SOLVED` rose from 10 to 45 (14.8%), `NO_DIFF` was 60 (19.7%), 4 `UNVERIFIED`, and strict `PASS` stayed at **zero** — every control `INTACT`, `check-probe` `PROCEED`. **The repair lever is measured and does not convert on this base**; the next lever is a base/approach change, never a looser verifier. Ledger: `docs/planning/pascal-4bit/evidence/ledger-10.32.json`.
