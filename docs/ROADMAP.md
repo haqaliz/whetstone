@@ -1087,3 +1087,7 @@ negative delta is publishable — `CLAUDE.md` #5 requires the honest number eith
 ### Correction — 2026-12-31: the apply-repair probe is also NO-GO
 
 `torch-8b-pascal-4bit-006` measured § 10.32's apply-error repair on the 304-draw near-miss sample (one RTX 6000 Ada 48 GB droplet, § 10.34): `NOT_APPLIED` fell from 263/304 (86.5%) to 195/304 (64.1%), `NOT_SOLVED` rose from 10 to 45 (14.8%), `NO_DIFF` was 60 (19.7%), 4 `UNVERIFIED`, and strict `PASS` stayed at **zero** — every control `INTACT`, `check-probe` `PROCEED`. **The repair lever is measured and does not convert on this base**; the next lever is a base/approach change, never a looser verifier. Ledger: `docs/planning/pascal-4bit/evidence/ledger-10.32.json`.
+
+### Record — 2026-12-31: the Qwen2.5-Coder-14B probe is a GO
+
+`torch-coder-14b-4bit-001` (§ 10.35, `Qwen/Qwen2.5-Coder-14B-Instruct` @ `aedcc2d…`, 4-bit NF4 / bf16 compute, one RTX 6000 Ada 48 GB droplet) completed the 304-draw near-miss sample with **one strict `PASS`** (`donor-a-4731e32044c5`, attempt 12): `NO_DIFF` 254 (83.6%), `NOT_APPLIED` 33 (10.9%), `NOT_SOLVED` 12 (3.9%), `UNVERIFIED` 4 (1.3%), every control `INTACT`, `check-probe` `PROCEED`. § 10.28's GO rule is met — **a GO for the night on this base**; the § 3 baseline remains unspent. Ledger: `docs/planning/coder-14b/evidence/ledger.json`.

@@ -2753,3 +2753,35 @@ def test_the_coder_14b_sheet_names_the_run_and_the_deletion_step() -> None:
             "id, the base pin, the read-back and the destruction of every private input are what "
             "keep the waiver dated and bounded"
         )
+
+
+def test_the_coder_14b_probe_finding_records_the_go() -> None:
+    """The GO is a result only if the finding carries the split, the one solve and the ledger."""
+    text = _read("docs/planning/coder-14b/finding.md")
+    flat = _flat(text)
+    for phrase in (
+        "torch-coder-14b-4bit-001",
+        "Qwen/Qwen2.5-Coder-14B-Instruct",
+        "aedcc2d42b622764e023cf882b6652e646b95671",
+        "One strict `PASS`",
+        "GO",
+        "254",
+        "83.6",
+        "33",
+        "10.9",
+        "12",
+        "3.9",
+        "4",
+        "1.3",
+        "donor-a-4731e32044c5",
+        "PROCEED",
+        "INTACT",
+        "a98d82c3f0ba9dc8bfe8cfc7d5f062bc87dd9dd6508f3fd1677aaa5cd4233d9a",
+        "4decbd72abefa4c05d0b42d017a5c9c12bc60ddea698c89de8e21e5973edfcc2",
+        "non-comparable",
+        "§ 3 baseline remains unspent",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: the coder-14b finding no longer states {phrase!r}. The GO is "
+            "only evidence while the split, the one solve and the ledger digest sit beside it"
+        )
