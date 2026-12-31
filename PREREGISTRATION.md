@@ -341,6 +341,7 @@ which is why this file sits at the repository root and not under `docs/planning/
 | 2026-11-27 | A diff that does not apply triggers the pre-posed repair, named by its finite apply-failure class; R = 2 is shared with the failure-class repair (§ 10.32) | 1 — pins the inputs of a measurement | Yes |
 | 2026-11-30 | The host moves to a free Google Colab T4 (16 GB, sm_75) under the founder's dated egress waiver; host, sample and GO are unchanged (§ 10.33) | 1 — pins the inputs of a measurement | Yes |
 | 2026-12-30 | The host moves to a rented DigitalOcean GPU droplet (RTX 6000 Ada 48 GB, sm_89, `RAG-test`) under the founder's dated egress waiver; host, sample and GO are unchanged (§ 10.34) | 1 — pins the inputs of a measurement | Yes |
+| 2026-12-31 | The series moves to `Qwen/Qwen2.5-Coder-14B-Instruct` at 4-bit after the 8B's apply repair converted no strict `PASS`; the contract, sample and GO are unchanged (§ 10.35) | 1 — pins the inputs of a new series | Yes |
 
 Everything above § 10 is as first committed. No amendment has introduced a success threshold, and
 none has narrowed, retracted, or reworded § 1, § 4, or any disclosure in § 6. § 7.3 is closed by the
@@ -1810,3 +1811,57 @@ never to a loosened verifier.
 
 **The operator sheet.** The setup, the exact command, the read-back and the deletion step are
 `docs/planning/pascal-4bit/droplet.md`.
+
+### 10.35 The series moves to Qwen2.5-Coder-14B-Instruct at 4-bit — 2026-12-31
+
+**Type 1 (§ 8.1): pins the inputs of a new series, committed before the measurement it governs
+runs.** It introduces no success threshold, rewords nothing in § 1, § 4 or § 6, and **does not
+edit § 10.28–§ 10.34**: this document is append-only.
+
+**Why the base moves.** `torch-8b-pascal-4bit-006` completed § 10.31's prefill and § 10.32's
+apply repair on the 304-draw near-miss sample: `NOT_APPLIED` fell from 86.5% to 64.1% and
+`NOT_SOLVED` rose from 10 to 45, but **zero strict `PASS`** — § 10.28's GO was not met. § 10.32
+names the next branch for that result: a **code-specialised base — Qwen2.5-Coder-14B at 4-bit —
+never a looser verifier**. The repair lever is measured on the 8B and does not convert; the base
+is what moves, and the 8B series is not extended.
+
+**The base.** The series uses `Qwen/Qwen2.5-Coder-14B-Instruct`, pinned at the immutable revision
+`aedcc2d42b622764e023cf882b6652e646b95671` (resolved 2026-12-31), Apache-2.0, 14.77B parameters,
+architecture `Qwen2ForCausalLM`, six safetensors shards (29.54 GB, bf16); recorded by per-file
+hash in `weights/provenance.json` and re-hashed before a token is generated. The prompt is
+tokenised and passed verbatim, as in § 10.21 — the model's own chat template is not applied.
+
+**The runtime and host.** Unchanged from § 10.28 and § 10.34: `torch 2.14.1+cu126`, **4-bit NF4
+with bf16 compute** through the `quantize.json` sidecar, the single-GPU quantized loader path
+(`WHETSTONE_PASCAL_SDPA` unset), one 48 GB NVIDIA card on a rented DigitalOcean GPU droplet
+(`gpu-6000adax1-48gb` RTX 6000 Ada or `gpu-l40sx1-48gb` L40S — same 48 GB, same $1.57/hr).
+§ 10.34's dated egress waiver is **extended to this run id**: the 66 private manifests, the two
+donor repositories as git bundles and the fetched weights live on the founder's rented droplet
+for the duration, and the droplet is **destroyed** after the measurement; only the run's ledger
+and documents are archived.
+
+**The contract, sample and GO are unchanged.** The generation contract is § 10.31 (the open
+`diff` fence and the `NO_DIFF` sentinel); the repair is § 10.32 (apply-error repair, `R = 2`,
+shared with the failure-class repair); `K = 16` (§ 10.19), `R = 3` (§ 10.8); the sample is
+§ 10.28's **18 private near-miss tasks plus the public task**, **304 draws**, `--probe 18` on
+the 30-link near-miss root; the **12 held-out** tasks are loaded and excluded, never drawn.
+**GO iff at least one of the 304 draws is strict-`PASS`.**
+
+**The run id and seed.** This measurement is a fresh run under the run id
+**`torch-coder-14b-4bit-001`** and seed `20261231`; it does not resume any earlier run.
+
+**The memory note.** On the founder's Mac (36 GB unified memory, 28.1 GB MPS headroom) the
+14.77B base does not fit at fp16 — 29.54 GB of weights alone — and the 4-bit path was measured
+unusable on MPS (§ 10.22); the probe therefore runs only on the rented CUDA card, as § 10.34's
+host already does.
+
+**Comparability.** Every figure measured under this series is **non-comparable** to
+`torch-8b-pascal-4bit-006`, `-003`, `-002`, to the MPS series and to any bf16 figure: different
+weights sit between them.
+
+**What is not claimed.** No count has been measured under this series. The § 3 baseline remains
+unspent, nothing here claims a strict `PASS`, and a NO-GO returns the lever to a human, never to
+a loosened verifier.
+
+**The operator sheet.** The setup, the exact command, the read-back and the deletion step are
+`docs/planning/coder-14b/probe.md`.

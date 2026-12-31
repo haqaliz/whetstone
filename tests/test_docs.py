@@ -2660,3 +2660,96 @@ def test_the_apply_repair_finding_records_the_contract_result() -> None:
             f"WHY THIS IS A FAILURE: the finding no longer states {phrase!r}. The repair result "
             "is only evidence while the outcome shares and the ledger digest sit beside it"
         )
+
+
+def test_the_coder_14b_amendment_pins_the_base() -> None:
+    """§ 10.35 moves the series to Qwen2.5-Coder-14B-Instruct with the contract unchanged.
+
+    § 10.32 names the code-specialised base as the branch after a zero under the apply repair.
+    The pin, the unchanged sample and GO, the extended host waiver and the no-count claim must
+    all be readable before the measurement; an amendment written afterwards is not a pin.
+    """
+    text = _read(PREREGISTRATION)
+    assert "### 10.35" in text, f"{PREREGISTRATION} no longer carries a § 10.35 amendment."
+    section = text.split("### 10.35", 1)[1].split("\n### ", 1)[0]
+    flat = _flat(section)
+
+    for phrase in (
+        "Type 1 (§ 8.1): pins the inputs of a new series",
+        "Qwen/Qwen2.5-Coder-14B-Instruct",
+        "aedcc2d42b622764e023cf882b6652e646b95671",
+        "Apache-2.0",
+        "14.77B",
+        "Qwen2ForCausalLM",
+        "torch 2.14.1+cu126",
+        "4-bit NF4",
+        "bf16 compute",
+        "quantize.json",
+        "§ 10.31",
+        "§ 10.32",
+        "R = 2",
+        "K = 16",
+        "18 private near-miss tasks",
+        "304 draws",
+        "--probe 18",
+        "12 held-out",
+        "torch-coder-14b-4bit-001",
+        "seed `20261231`",
+        "GO iff at least one of the 304 draws is strict-`PASS`",
+        "§ 10.34",
+        "waiver",
+        "destroyed",
+        "29.54 GB",
+        "non-comparable",
+        "No count has been measured",
+        "§ 3 baseline remains unspent",
+        "returns the lever to a human",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: § 10.35 no longer states {phrase!r}. The base pin, the "
+            "unchanged contract and sample, the extended waiver and the no-count claim are what "
+            "a reader checks the run against"
+        )
+
+    row_34 = (
+        "2026-12-30 | The host moves to a rented DigitalOcean GPU droplet (RTX 6000 Ada 48 GB, "
+        "sm_89, `RAG-test`) under the founder's dated egress waiver; host, sample and GO are "
+        "unchanged (§ 10.34) | 1 — pins the inputs of a measurement | Yes"
+    )
+    row_35 = (
+        "2026-12-31 | The series moves to `Qwen/Qwen2.5-Coder-14B-Instruct` at 4-bit after the "
+        "8B's apply repair converted no strict `PASS`; the contract, sample and GO are "
+        "unchanged (§ 10.35) | 1 — pins the inputs of a new series | Yes"
+    )
+    whole = _flat(text)
+    assert row_35 in whole, f"{PREREGISTRATION}'s amendment log no longer records § 10.35."
+    assert whole.index(row_34) < whole.index(row_35), (
+        f"{PREREGISTRATION}'s § 10.35 log row is not after the § 10.34 row."
+    )
+
+
+def test_the_coder_14b_sheet_names_the_run_and_the_deletion_step() -> None:
+    """The probe sheet must carry the run id, the base pin, the read-back and the destroy step."""
+    text = _read("docs/planning/coder-14b/probe.md")
+    flat = _flat(text)
+
+    for phrase in (
+        "torch-coder-14b-4bit-001",
+        "`20261231`",
+        "Qwen/Qwen2.5-Coder-14B-Instruct",
+        "aedcc2d42b622764e023cf882b6652e646b95671",
+        "gpu-6000adax1-48gb",
+        "python3-dev",
+        "destroy",
+        "manifests",
+        "donor bundles",
+        "weights",
+        "ledger",
+        "check-probe",
+        "bfloat16",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: the coder-14b sheet no longer states {phrase!r}. The run "
+            "id, the base pin, the read-back and the destruction of every private input are what "
+            "keep the waiver dated and bounded"
+        )
