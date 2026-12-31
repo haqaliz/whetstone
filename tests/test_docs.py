@@ -2634,3 +2634,29 @@ def test_the_droplet_sheet_names_the_deletion_step_and_the_ledger_evidence() -> 
             "pin, the read-back and the destruction of every private input are what keep the "
             "§ 10.34 waiver dated and bounded"
         )
+
+
+def test_the_apply_repair_finding_records_the_contract_result() -> None:
+    """The § 10.32 result is a finding only with the outcome split and the sealed ledger."""
+    text = _read("docs/planning/pascal-4bit/finding.md")
+    flat = _flat(text)
+    for phrase in (
+        "torch-8b-pascal-4bit-006",
+        "apply-error repair",
+        "304/304",
+        "64.1",
+        "19.7",
+        "14.8",
+        "195",
+        "45",
+        "0 strict `PASS`",
+        "PROCEED",
+        "3d772cf8bf8f68088d72ba5f39885b51ae8f11b173be8628428cc190966fb796",
+        "234e32bc0df01f89cfea5dcb9c0823d0e61757fc5208064adf2b32bc2ec6ecd6",
+        "NO-GO",
+        "non-comparable",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: the finding no longer states {phrase!r}. The repair result "
+            "is only evidence while the outcome shares and the ledger digest sit beside it"
+        )
