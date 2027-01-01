@@ -68,3 +68,62 @@ The probe draws; it trains nothing.
 - The 16 attempt journals and transcripts (304 rollouts) are archived locally under
   `runs/torch-coder-14b-4bit-001/`; the droplet `test-RAG` is destroyed after the measurement
   completes (§ 10.34–§ 10.35).
+
+---
+
+## The night — 2027-01-01
+
+**Run:** `torch-coder-14b-4bit-night-002` · `recorded-on` 2027-01-01 · seed `20270101` · the
+§ 10.35 base, contract and host · the § 10.36 night sample — § 10.24's 51 private + public corpus
+**minus the five tasks the Linux host cannot pass the control arm on**: **46 private + the public
+task = 47 tasks × `K = 16` = 752 draws**, the five dev ids and the 12-member held-out document
+loaded and excluded.
+
+**Result: 752/752 draws, 0 strict `PASS`, no checkpoint. Every control `INTACT` (752/752).**
+
+| outcome | draws | share |
+|---|---:|---:|
+| `NO_DIFF` | 500 | 66.5% |
+| `NO_ORACLE` | 160 | 21.3% |
+| `NOT_APPLIED` | 64 | 8.5% |
+| `NOT_SOLVED` | 22 | 2.9% |
+| `UNVERIFIED` | 6 | 0.8% |
+| **`SOLVED`** | **0** | **0%** |
+
+- **The night selected zero strict-`PASS` rollouts.** No training set (`examples: 0`, coverage
+  586, denominator 752, unverified 166; dataset digest
+  `63861735474cec9a199d74322fd77bfb00e75ff2d457fe842e94270b5e19b537`), **no checkpoint**, no
+  candidate. There is nothing to gate, card or fuse: those doors refuse a night with no
+  checkpoint. The ledger's own sentence: *"this night selected no strict-PASS rollout, so there
+  is nothing to train on. The response is to raise the number of draws, never to loosen what
+  counts as a win."*
+- Of the 592 draws that reached a generation (752 − 160 `NO_ORACLE`), **300 repair draws** and
+  247 retries were issued.
+- The probe's one strict `PASS` (`donor-a-4731e32044c5`, probe attempt 12) did not repeat at the
+  night's seed: its 16 night draws are 12 `NO_DIFF` and 4 `NOT_APPLIED`.
+- **The void first night.** `torch-coder-14b-4bit-night-001` (832 draws, the 52-task corpus) was
+  refused with `HarnessNotProven` on 5 of 51 private tasks and is void (§ 10.36); it wrote no
+  ledger and its draws are not a result about any base.
+- **What the zero says.** On this host, under the § 10.31 contract and § 10.32 repair, this base
+  converts none of the 752 corpus draws into a strict `PASS` — so there is no candidate and the
+  § 3 baseline remains unspent. The next lever is a human decision, never a loosened verifier.
+
+## Cost and time
+
+- `night-002`: **6 h 55 min** wall clock (08:14 → 15:09 UTC, 2027-01-01); generation median
+  **10.6 s**, p90 **53.7 s**, **4.1 h** total.
+- Probe + nights on `test-RAG` (created 2026-12-31 15:20 UTC, destroyed 2027-01-01): **24 h ×
+  $1.57/hr ≈ $38**.
+
+## Evidence
+
+- **Ledger (night-002):** `docs/planning/coder-14b/evidence/ledger-night-002.json` (SHA-256
+  `9d63bf91a080dbcaa85752bc967b798c3ec57e7b82d1dcbdec6421b9f58bbdac`, 74,308 bytes), content
+  digest `8594f7ba22799b6f4d01be6d87f00d22b4a7f833a551d810eec0dc3a0b4a85d2`, sealed.
+- **Dataset (night-002):** `docs/planning/coder-14b/evidence/dataset-night-002.json` (SHA-256
+  `b53b07614f8c5ab7118d84f2764fe163aae86803c431710ced3016ea02c235b2`), digest
+  `63861735474cec9a199d74322fd77bfb00e75ff2d457fe842e94270b5e19b537` — 0 examples.
+- **Controls:** `INTACT` 752/752.
+- The 16 attempt journals and transcripts (752 rollouts) are archived locally under
+  `runs/torch-coder-14b-4bit-night-002/`; the droplet `test-RAG` is destroyed after the
+  measurement (§ 10.34–§ 10.36).

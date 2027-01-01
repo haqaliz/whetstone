@@ -1091,3 +1091,7 @@ negative delta is publishable — `CLAUDE.md` #5 requires the honest number eith
 ### Record — 2026-12-31: the Qwen2.5-Coder-14B probe is a GO
 
 `torch-coder-14b-4bit-001` (§ 10.35, `Qwen/Qwen2.5-Coder-14B-Instruct` @ `aedcc2d…`, 4-bit NF4 / bf16 compute, one RTX 6000 Ada 48 GB droplet) completed the 304-draw near-miss sample with **one strict `PASS`** (`donor-a-4731e32044c5`, attempt 12): `NO_DIFF` 254 (83.6%), `NOT_APPLIED` 33 (10.9%), `NOT_SOLVED` 12 (3.9%), `UNVERIFIED` 4 (1.3%), every control `INTACT`, `check-probe` `PROCEED`. § 10.28's GO rule is met — **a GO for the night on this base**; the § 3 baseline remains unspent. Ledger: `docs/planning/coder-14b/evidence/ledger.json`.
+
+### Record — 2027-01-01: the first Qwen2.5-Coder-14B night is a zero
+
+`torch-coder-14b-4bit-night-002` (§ 10.36's 47-task Linux sample — 46 private + the public task, `K = 16`, **752 draws**) returned **zero strict `PASS`** — `NO_DIFF` 500, `NO_ORACLE` 160, `NOT_APPLIED` 64, `NOT_SOLVED` 22, `UNVERIFIED` 6 — with every control `INTACT`: no training set, **no checkpoint**, so no gate, no card, no fused model. The first night, `torch-coder-14b-4bit-night-001`, is void (`HarnessNotProven` on 5 of 51 tasks, § 10.36). The § 3 baseline remains unspent and the next lever returns to a human. Ledger: `docs/planning/coder-14b/evidence/ledger-night-002.json`.
