@@ -342,6 +342,7 @@ which is why this file sits at the repository root and not under `docs/planning/
 | 2026-11-30 | The host moves to a free Google Colab T4 (16 GB, sm_75) under the founder's dated egress waiver; host, sample and GO are unchanged (§ 10.33) | 1 — pins the inputs of a measurement | Yes |
 | 2026-12-30 | The host moves to a rented DigitalOcean GPU droplet (RTX 6000 Ada 48 GB, sm_89, `RAG-test`) under the founder's dated egress waiver; host, sample and GO are unchanged (§ 10.34) | 1 — pins the inputs of a measurement | Yes |
 | 2026-12-31 | The series moves to `Qwen/Qwen2.5-Coder-14B-Instruct` at 4-bit after the 8B's apply repair converted no strict `PASS`; the contract, sample and GO are unchanged (§ 10.35) | 1 — pins the inputs of a new series | Yes |
+| 2027-01-01 | The night sample excludes the five tasks the Linux host cannot pass the control arm on; 46 private + public, 752 draws, fresh run `torch-coder-14b-4bit-night-002` (§ 10.36) | 1 — pins the inputs of a measurement | Yes |
 
 Everything above § 10 is as first committed. No amendment has introduced a success threshold, and
 none has narrowed, retracted, or reworded § 1, § 4, or any disclosure in § 6. § 7.3 is closed by the
@@ -1865,3 +1866,50 @@ a loosened verifier.
 
 **The operator sheet.** The setup, the exact command, the read-back and the deletion step are
 `docs/planning/coder-14b/probe.md`.
+
+### 10.36 The night sample excludes the five tasks the Linux host cannot pass the control arm on — 2027-01-01
+
+**Type 1 (§ 8.1): pins the inputs of a measurement, committed before the night it governs runs.**
+It introduces no success threshold, rewords nothing in § 1, § 4 or § 6, and **does not edit
+§ 10.28–§ 10.35**: this document is append-only.
+
+**What the first night showed.** `torch-coder-14b-4bit-night-001` (seed `20261231`, the § 10.35
+base and contract, the 52-task corpus of § 10.24 — 51 private + the public task, `K = 16`, 832
+draws) drew all 832 draws and then refused: the control arm found the harness broken on **5 of
+the 51 private tasks**, each reduced to FAIL under its own reference patch on this Linux host,
+so every candidate would score zero on it for a reason that has nothing to do with any base
+(`HarnessNotProven`). Two are the Darwin-only tasks § 10.28 already names
+(`donor-b-c57246c7841a`, `donor-b-cc7d3f520f1c`); the other three cannot be scored on Linux
+either:
+
+- `donor-b-d900ada906a3` — belay's Seatbelt sandbox tests are `pytest.mark.skipif(sys.platform != "darwin", ...)`;
+- `donor-b-ee0841a837c9` — belay's replay tests are marked `darwin_only` (the macOS Seatbelt sandbox);
+- `donor-a-10476d50e5e8` — its declared tests fail under its own reference patch on Linux.
+
+The night wrote **no ledger, dataset or checkpoint**; its 832 draws are not a result about any
+base and the run is void. It is a fact about the harness on this Linux host, not about the base.
+
+**The sample.** The night sample on this host is § 10.24's 51 private + public corpus **minus the
+five tasks**: **46 private + the public task = 47 tasks × `K = 16` = 752 draws**, with the five
+declared dev ids and the § 10.16 held-out document (12 members, loaded and excluded) unchanged.
+The five stay in the corpus; the sample excludes them by id, as § 10.28's probe sample excludes
+its two Darwin-only tasks.
+
+**The fresh run.** `torch-coder-14b-4bit-night-002`, seed `20270101`, recorded-on `2027-01-01`.
+Same base and revision (`Qwen/Qwen2.5-Coder-14B-Instruct` @
+`aedcc2d42b622764e023cf882b6652e646b95671`), `torch 2.14.1+cu126`, 4-bit NF4 with bf16 compute
+through the `quantize.json` sidecar, the § 10.31 generation contract, the § 10.32 apply-error
+repair (`R = 2`), `K = 16` (§ 10.19), `R = 3` (§ 10.8), the verifier, the gate rule and its
+exits, the held-out document and its digest, and the host (§ 10.35's droplet, destroyed after
+the measurement).
+
+**Comparability.** Every figure measured under this night is **non-comparable** to the void
+`torch-coder-14b-4bit-night-001`, to the 8B Pascal series, to the MPS series and to any bf16
+figure.
+
+**What is not claimed.** No count has been measured under this night. The § 3 baseline remains
+unspent, nothing here claims the night selects a strict `PASS` or that any checkpoint is
+promoted, and a zero is a legitimate outcome that returns the lever to a human, never to a
+loosened verifier.
+
+**The operator sheet.** `docs/planning/coder-14b/night.md`.
