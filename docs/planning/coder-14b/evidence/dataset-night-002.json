@@ -1,0 +1,14 @@
+{
+  "claims": {
+    "coverage": "219de1387a6743e583e805aad3bf0ffc69dc2107e6d233d43ee8ab62434729e9",
+    "denominator": "8b80f49ec2822cb3cdbe97d9405e39ae40ba418b084c06604b51e2a5af11a7f8",
+    "examples": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "unverified": "e0f05da93a0f5a86a3be5fc0e301606513c9f7e59dac2357348aa0f2f47db984"
+  },
+  "coverage": 586,
+  "denominator": 752,
+  "digest": "63861735474cec9a199d74322fd77bfb00e75ff2d457fe842e94270b5e19b537",
+  "examples": [],
+  "schema": "whetstone-training-set/2",
+  "unverified": 166
+}

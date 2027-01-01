@@ -2865,3 +2865,31 @@ def test_the_coder_14b_night_sheet_names_the_sample_and_the_run() -> None:
             f"WHY THIS IS A FAILURE: the night sheet no longer states {phrase!r}. The run id, "
             "the 47-task sample root and the post-night steps are what keep the night auditable"
         )
+
+
+def test_the_coder_14b_night_result_records_the_zero() -> None:
+    """The night result is a finding only with the split, the zero and the sealed ledger."""
+    text = _read("docs/planning/coder-14b/finding.md")
+    flat = _flat(text)
+    for phrase in (
+        "torch-coder-14b-4bit-night-002",
+        "0 strict `PASS`",
+        "752",
+        "500",
+        "160",
+        "64",
+        "22",
+        "6",
+        "examples: 0",
+        "no checkpoint",
+        "INTACT",
+        "9d63bf91a080dbcaa85752bc967b798c3ec57e7b82d1dcbdec6421b9f58bbdac",
+        "8594f7ba22799b6f4d01be6d87f00d22b4a7f833a551d810eec0dc3a0b4a85d2",
+        "63861735474cec9a199d74322fd77bfb00e75ff2d457fe842e94270b5e19b537",
+        "HarnessNotProven",
+        "§ 3 baseline remains unspent",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: the coder-14b finding no longer states {phrase!r}. The zero "
+            "night is only evidence while its split, the absence of a checkpoint and the ledger digest sit beside it"
+        )
