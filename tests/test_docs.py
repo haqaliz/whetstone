@@ -2785,3 +2785,83 @@ def test_the_coder_14b_probe_finding_records_the_go() -> None:
             f"WHY THIS IS A FAILURE: the coder-14b finding no longer states {phrase!r}. The GO is "
             "only evidence while the split, the one solve and the ledger digest sit beside it"
         )
+
+
+def test_the_coder_14b_night_amendment_excludes_the_five_broken_tasks() -> None:
+    """§ 10.36 pins the 47-task night sample after night-001's HarnessNotProven refusal."""
+    text = _read(PREREGISTRATION)
+    assert "### 10.36" in text, f"{PREREGISTRATION} no longer carries a § 10.36 amendment."
+    section = text.split("### 10.36", 1)[1].split("\n### ", 1)[0]
+    flat = _flat(section)
+
+    for phrase in (
+        "Type 1 (§ 8.1): pins the inputs of a measurement",
+        "torch-coder-14b-4bit-night-001",
+        "HarnessNotProven",
+        "donor-b-c57246c7841a",
+        "donor-b-cc7d3f520f1c",
+        "donor-b-d900ada906a3",
+        "donor-b-ee0841a837c9",
+        "donor-a-10476d50e5e8",
+        "46 private + the public task",
+        "47 tasks",
+        "752 draws",
+        "torch-coder-14b-4bit-night-002",
+        "seed `20270101`",
+        "recorded-on `2027-01-01`",
+        "§ 10.31",
+        "§ 10.32",
+        "R = 2",
+        "K = 16",
+        "void",
+        "§ 3 baseline remains",
+        "non-comparable",
+        "returns the lever to a human",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: § 10.36 no longer states {phrase!r}. The night sample pin, "
+            "the void night-001 and the fresh run id are what a reader checks the night against"
+        )
+
+    row_35 = (
+        "2026-12-31 | The series moves to `Qwen/Qwen2.5-Coder-14B-Instruct` at 4-bit after the "
+        "8B's apply repair converted no strict `PASS`; the contract, sample and GO are "
+        "unchanged (§ 10.35) | 1 — pins the inputs of a new series | Yes"
+    )
+    row_36 = (
+        "2027-01-01 | The night sample excludes the five tasks the Linux host cannot pass the "
+        "control arm on; 46 private + public, 752 draws, fresh run `torch-coder-14b-4bit-night-002` "
+        "(§ 10.36) | 1 — pins the inputs of a measurement | Yes"
+    )
+    whole = _flat(text)
+    assert row_36 in whole, f"{PREREGISTRATION}'s amendment log no longer records § 10.36."
+    assert whole.index(row_35) < whole.index(row_36), (
+        f"{PREREGISTRATION}'s § 10.36 log row is not after the § 10.35 row."
+    )
+
+
+def test_the_coder_14b_night_sheet_names_the_sample_and_the_run() -> None:
+    """The night sheet must carry the run id, the 47-task sample root and the read-back steps."""
+    text = _read("docs/planning/coder-14b/night.md")
+    flat = _flat(text)
+
+    for phrase in (
+        "torch-coder-14b-4bit-night-002",
+        "`20270101`",
+        "47 tasks",
+        "752 draws",
+        "night-linux",
+        "donor-b-c57246c7841a",
+        "donor-b-cc7d3f520f1c",
+        "donor-b-d900ada906a3",
+        "donor-b-ee0841a837c9",
+        "donor-a-10476d50e5e8",
+        "check-leakage",
+        "whetstone gate",
+        "destroy",
+        "ledger",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: the night sheet no longer states {phrase!r}. The run id, "
+            "the 47-task sample root and the post-night steps are what keep the night auditable"
+        )
