@@ -10,6 +10,10 @@ carries the current state and the rules that still bind.
 
 ---
 
+**The night is re-run under a fresh seed** (2027-01-02, `coder-14b-night-003`). `torch-coder-14b-4bit-night-002` returned zero strict `PASS` in 752 draws; its ledger names the response — *"raise the number of draws, never loosen what counts as a win"*. `PREREGISTRATION.md` § 10.37 (Type 1) adds one more night of the same measurement: **752 more draws** of the § 10.36 sample (46 private + the public task, `K = 16`), same base, contract, repair and host, as the fresh run **`torch-coder-14b-4bit-night-003`**, seed `20270102`, recorded-on `2027-01-02`. No other input changes. **No count has been measured under this run**; the § 3 baseline remains unspent.
+
+---
+
 **The Qwen2.5-Coder-14B night is a zero: no checkpoint, no candidate** (2027-01-01, `coder-14b-night-result`). `torch-coder-14b-4bit-night-002` (seed `20270101`, the § 10.36 Linux sample of 46 private + the public task, `K = 16`, **752 draws**) completed with **zero strict `PASS`** — `NO_DIFF` 500 (66.5%), `NO_ORACLE` 160 (21.3%), `NOT_APPLIED` 64 (8.5%), `NOT_SOLVED` 22 (2.9%), `UNVERIFIED` 6 (0.8%) — with every control `INTACT` (752/752). It selected no strict-`PASS` rollout: no training set (dataset digest `63861735474cec9a199d74322fd77bfb00e75ff2d457fe842e94270b5e19b537`, 0 examples), **no checkpoint**, so there is nothing to gate, card or fuse, and the § 3 baseline remains unspent. The first night, `torch-coder-14b-4bit-night-001` (832 draws, the 52-task corpus), is void: `HarnessNotProven` on 5 private tasks (§ 10.36). Ledger: `docs/planning/coder-14b/evidence/ledger-night-002.json` (SHA-256 `9d63bf91…`, digest `8594f7ba…`); finding: `docs/planning/coder-14b/finding.md`.
 
 ---

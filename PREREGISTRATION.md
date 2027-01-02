@@ -343,6 +343,7 @@ which is why this file sits at the repository root and not under `docs/planning/
 | 2026-12-30 | The host moves to a rented DigitalOcean GPU droplet (RTX 6000 Ada 48 GB, sm_89, `RAG-test`) under the founder's dated egress waiver; host, sample and GO are unchanged (§ 10.34) | 1 — pins the inputs of a measurement | Yes |
 | 2026-12-31 | The series moves to `Qwen/Qwen2.5-Coder-14B-Instruct` at 4-bit after the 8B's apply repair converted no strict `PASS`; the contract, sample and GO are unchanged (§ 10.35) | 1 — pins the inputs of a new series | Yes |
 | 2027-01-01 | The night sample excludes the five tasks the Linux host cannot pass the control arm on; 46 private + public, 752 draws, fresh run `torch-coder-14b-4bit-night-002` (§ 10.36) | 1 — pins the inputs of a measurement | Yes |
+| 2027-01-02 | The night is re-run under a fresh seed (`torch-coder-14b-4bit-night-003`, seed `20270102`): 752 more draws, same sample, contract and host (§ 10.37) | 1 — pins the inputs of a measurement | Yes |
 
 Everything above § 10 is as first committed. No amendment has introduced a success threshold, and
 none has narrowed, retracted, or reworded § 1, § 4, or any disclosure in § 6. § 7.3 is closed by the
@@ -1913,3 +1914,39 @@ promoted, and a zero is a legitimate outcome that returns the lever to a human, 
 loosened verifier.
 
 **The operator sheet.** `docs/planning/coder-14b/night.md`.
+
+### 10.37 The night is re-run under a fresh seed — 2027-01-02
+
+**Type 1 (§ 8.1): pins the inputs of a measurement, committed before the night it governs runs.**
+It introduces no success threshold, rewords nothing in § 1, § 4 or § 6, and **does not edit
+§ 10.28–§ 10.36**: this document is append-only.
+
+**Why another night.** `torch-coder-14b-4bit-night-002` completed its 752 draws with zero strict
+`PASS`. Its ledger names the response: *"the response is to raise the number of draws, never to
+loosen what counts as a win."* This amendment adds one more night of the same measurement —
+**752 more draws** of the § 10.36 sample on the same base, contract, repair and host; no input
+changes but the seed and the run id. The § 10.35 probe found one strict `PASS` in 304 draws, so a
+pass is possible on this base.
+
+**The run.** Fresh run id **`torch-coder-14b-4bit-night-003`**, seed `20270102`, recorded-on
+`2027-01-02`. Same request as § 10.36: the 46 private + the public task = 47 tasks × `K = 16` =
+**752 draws**, the five dev ids and the 12-member held-out document loaded and excluded.
+
+**What does not change.** The base and revision (`Qwen/Qwen2.5-Coder-14B-Instruct` @
+`aedcc2d42b622764e023cf882b6652e646b95671`), `torch 2.14.1+cu126`, 4-bit NF4 with bf16 compute
+through the `quantize.json` sidecar, the § 10.31 generation contract, the § 10.32 apply-error
+repair (`R = 2`), `K = 16` (§ 10.19), `R = 3` (§ 10.8), the verifier, the gate rule and its
+exits, the held-out document and its digest, and the host — a rented DigitalOcean GPU droplet
+under § 10.34's waiver as extended by § 10.35, destroyed after the measurement.
+
+**Comparability.** Every figure measured under this run is **non-comparable** to
+`torch-coder-14b-4bit-night-002`, to the void `night-001`, to the 8B Pascal series, to the MPS
+series and to any bf16 figure: a different seed sits between them.
+
+**What is not claimed.** No count has been measured under this run; a zero is a legitimate
+outcome that returns the lever to a human, never to a loosened verifier, and the § 3 baseline
+remains unspent.
+
+**The operator sheet.** `docs/planning/coder-14b/night.md` (the night-003 re-run: same command,
+`--run-id torch-coder-14b-4bit-night-003`, `--run-seed 20270102`, `--recorded-on 2027-01-02`, a
+fresh workspace).
