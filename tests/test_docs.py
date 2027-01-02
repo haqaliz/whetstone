@@ -2893,3 +2893,49 @@ def test_the_coder_14b_night_result_records_the_zero() -> None:
             f"WHY THIS IS A FAILURE: the coder-14b finding no longer states {phrase!r}. The zero "
             "night is only evidence while its split, the absence of a checkpoint and the ledger digest sit beside it"
         )
+
+
+def test_the_coder_14b_night_003_amendment_pins_the_fresh_seed() -> None:
+    """§ 10.37 re-runs the night under a fresh seed after night-002's zero."""
+    text = _read(PREREGISTRATION)
+    assert "### 10.37" in text, f"{PREREGISTRATION} no longer carries a § 10.37 amendment."
+    section = text.split("### 10.37", 1)[1].split("\n### ", 1)[0]
+    flat = _flat(section)
+
+    for phrase in (
+        "Type 1 (§ 8.1): pins the inputs of a measurement",
+        "torch-coder-14b-4bit-night-002",
+        "752 draws",
+        "torch-coder-14b-4bit-night-003",
+        "seed `20270102`",
+        "recorded-on `2027-01-02`",
+        "46 private + the public task",
+        "47 tasks",
+        "K = 16",
+        "§ 10.31",
+        "§ 10.32",
+        "R = 2",
+        "Qwen/Qwen2.5-Coder-14B-Instruct",
+        "§ 3 baseline remains unspent",
+        "returns the lever to a human",
+    ):
+        assert phrase in flat, (
+            f"WHY THIS IS A FAILURE: § 10.37 no longer states {phrase!r}. The fresh run id, seed "
+            "and unchanged sample are what a reader checks the night against"
+        )
+
+    row_36 = (
+        "2027-01-01 | The night sample excludes the five tasks the Linux host cannot pass the "
+        "control arm on; 46 private + public, 752 draws, fresh run `torch-coder-14b-4bit-night-002` "
+        "(§ 10.36) | 1 — pins the inputs of a measurement | Yes"
+    )
+    row_37 = (
+        "2027-01-02 | The night is re-run under a fresh seed (`torch-coder-14b-4bit-night-003`, "
+        "seed `20270102`): 752 more draws, same sample, contract and host (§ 10.37) | 1 — pins "
+        "the inputs of a measurement | Yes"
+    )
+    whole = _flat(text)
+    assert row_37 in whole, f"{PREREGISTRATION}'s amendment log no longer records § 10.37."
+    assert whole.index(row_36) < whole.index(row_37), (
+        f"{PREREGISTRATION}'s § 10.37 log row is not after the § 10.36 row."
+    )

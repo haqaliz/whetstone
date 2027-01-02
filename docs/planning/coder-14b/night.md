@@ -93,3 +93,10 @@ night writes no checkpoint and is a legitimate outcome.
 3. If promoted: `whetstone card`, `whetstone fuse`.
 4. **Destroy the droplet** — `doctl compute droplet delete <droplet>` — after archiving the
    ledger and documents.
+
+## The night-003 re-run (§ 10.37)
+
+Same command as above with `--run-id torch-coder-14b-4bit-night-003`, `--run-seed 20270102`,
+`--recorded-on 2027-01-02`, a fresh workspace
+(`/root/whetstone/runs/torch-coder-14b-4bit-night-003-workspace`) and the same
+`--tasks /root/whetstone/tasks/local/night-linux` root.
